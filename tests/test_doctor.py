@@ -269,8 +269,10 @@ class OrphanTests(unittest.TestCase):
                     mock.patch.object(doctor, "read", return_value="0::/user.slice/session-4.scope\n"):
                 self.assertEqual(doctor.jobs_orphans(None)[0], status)
 
-    def test_a_program_that_only_reads_a_vite_log_is_not_a_dev_server(self):
+    def test_reading_a_log_or_building_with_vite_does_not_count_as_a_dev_server(self):
         for args, status in (("tail -f /tmp/build.log", doctor.OK), ("tail -f /tmp/vite.log", doctor.OK),
+                             ("vite build --watch", doctor.OK),
+                             ("node /srv/app/node_modules/vite/bin/vite.js build --watch --config vite.config.ts", doctor.OK),
                              ("node vite", doctor.WARN), ("pnpm dev", doctor.WARN),
                              ("python3 -m http.server", doctor.WARN)):
             with self.subTest(args=args):
