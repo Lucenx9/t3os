@@ -272,7 +272,8 @@ class OrphanTests(unittest.TestCase):
     def test_reading_a_log_or_building_with_vite_does_not_count_as_a_dev_server(self):
         for args, status in (("tail -f /tmp/build.log", doctor.OK), ("tail -f /tmp/vite.log", doctor.OK),
                              ("vite build --watch", doctor.OK),
-                             ("node /srv/app/node_modules/vite/bin/vite.js build --watch --config vite.config.ts", doctor.OK),
+                             ("node /srv/my app/node_modules/vite/bin/vite.js build --watch --config vite.config.ts", doctor.OK),
+                             ("node /srv/app/vite.js --config /srv/vite build demo/vite.config.ts", doctor.WARN),
                              ("node vite", doctor.WARN), ("pnpm dev", doctor.WARN),
                              ("python3 -m http.server", doctor.WARN)):
             with self.subTest(args=args):
