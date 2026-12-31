@@ -274,6 +274,7 @@ class OrphanTests(unittest.TestCase):
                              ("vite build --watch", doctor.OK),
                              ("node /srv/my app/node_modules/vite/bin/vite.js build --watch --config vite.config.ts", doctor.OK),
                              ("node /srv/app/vite.js --config /srv/vite build demo/vite.config.ts", doctor.WARN),
+                             ("pnpm dev packages/vite build", doctor.WARN),
                              ("node vite", doctor.WARN), ("pnpm dev", doctor.WARN),
                              ("python3 -m http.server", doctor.WARN)):
             with self.subTest(args=args):
